@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday 💕</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffd6e7, #ffc0d9, #ffe5ef);
+            overflow: hidden;
+            color: #d6336c;
+        }
+
+        /* Background floating hearts */
+        .heart {
+            position: fixed;
+            color: #ff6f9f;
+            font-size: 25px;
+            animation: float 6s linear infinite;
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            width: 90%;
+            max-width: 850px;
+            min-height: 650px;
+            background: rgba(255, 255, 255, 0.82);
+            border-radius: 35px;
+            padding: 45px;
+            text-align: center;
+
+            box-shadow:
+                0 15px 50px rgba(214, 51, 108, 0.25),
+                inset 0 0 30px rgba(255, 182, 193, 0.4);
+
+            border: 5px solid #ffb6cf;
+
+            animation: pageIn 0.7s ease;
+            position: relative;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        @keyframes pageIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateX(0);
+            }
+        }
+
+        /* Title */
+        h1 {
+            font-size: clamp(45px, 8vw, 85px);
+            color: #ff4f87;
+            text-shadow:
+                3px 3px 0 white,
+                6px 6px 0 #ffb6cf;
+
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h2 {
+            font-size: 38px;
+            color: #e83e73;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+        /* Page 1 */
+        .subtitle {
+            margin-top: 15px;
+            font-size: 24px;
+            color: #c92f62;
+        }
+
+        .cake {
+            font-size: 150px;
+            margin: 15px;
+            animation: cakeMove 2s infinite ease-in-out;
+        }
+
+        @keyframes cakeMove {
+            0%, 100% {
+                transform: rotate(-3deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(3deg) translateY(-12px);
+            }
+        }
+
+        .name {
+            color: #ff3979;
+            font-weight: bold;
+        }
+
+        /* Photo */
+        .photo-frame {
+            width: 330px;
+            height: 390px;
+            margin: auto;
+            padding: 12px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(214, 51, 108, 0.3);
+            transform: rotate(-2deg);
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .photo-caption {
+            font-size: 25px;
+            font-weight: bold;
+            color: #ed4f82;
+            margin-top: 20px;
+        }
+
+        /* Letter */
+        .letter {
+            background: #fff9fc;
+            border: 3px dashed #ff9fbd;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: left;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 8px 20px rgba(214, 51, 108, 0.12);
+        }
+
+        .letter p {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #633747;
+        }
+
+        .signature {
+            text-align: right;
+            color: #e83e73 !important;
+            font-weight: bold;
+            font-size: 21px !important;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            background: #ff5f91;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+
+            box-shadow: 0 6px 15px rgba(214, 51, 108, 0.25);
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            background: #ed3e76;
+        }
+
+        button:disabled {
+            background: #ffc1d5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .page-number {
+            font-size: 20px;
+            color: #d6336c;
+            font-weight: bold;
+        }
+
+        /* Music button */
+        .music-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            padding: 0;
+
+            background: #ff4f87;
+            font-size: 25px;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 10px;
+            height: 18px;
+            animation: fall 4s linear forwards;
+            z-index: 20;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+
+            .page {
+                width: 94%;
+                min-height: 90vh;
+                padding: 25px 18px;
+                border-radius: 25px;
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            p {
+                font-size: 17px;
+            }
+
+            .cake {
+                font-size: 100px;
+            }
+
+            .photo-frame {
+                width: 240px;
+                height: 300px;
+            }
+
+            .letter {
+                padding: 20px;
+                max-height: 390px;
+                overflow-y: auto;
+            }
+
+            .letter p {
+                font-size: 16px;
+            }
+
+            button {
+                padding: 12px 20px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MUSIC -->
+    <audio id="birthdayMusic" loop>
+        <source src="happy-birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC BUTTON -->
+    <button class="music-button" onclick="toggleMusic()" id="musicButton">
+        🎵
+    </button>
+
+
+    <!-- FLOATING HEARTS -->
+    <div class="heart" style="left:5%; animation-delay:0s;">💗</div>
+    <div class="heart" style="left:15%; animation-delay:2s;">💕</div>
+    <div class="heart" style="left:30%; animation-delay:4s;">💖</div>
+    <div class="heart" style="left:50%; animation-delay:1s;">💗</div>
+    <div class="heart" style="left:70%; animation-delay:3s;">💞</div>
+    <div class="heart" style="left:85%; animation-delay:5s;">💓</div>
+    <div class="heart" style="left:95%; animation-delay:2s;">💗</div>
+
+
+    <div class="container">
+
+        <!-- ========================= -->
+        <!-- PAGE 1 - GREETING -->
+        <!-- ========================= -->
+
+        <section class="page active" id="page1">
+
+            <div>
+
+                <div style="font-size:30px;">
+                    🎀 💕 ✨ 💕 🎀
+                </div>
+
+                <h1>
+                    Happy Birthday!
+                </h1>
+
+                <p class="subtitle">
+                    To the most wonderful
+                    <span class="name">girl</span> 💗
+                </p>
+
+                <div class="cake">
+                    🎂
+                </div>
+
+                <p>
+                    May your special day be filled with
+                    <br>
+                    💕 love, laughter, happiness &amp; sweet surprises 💕
+                </p>
+
+                <p style="margin-top:20px;">
+                    You deserve all the happiness in the world! 🌸
+                </p>
+
+            </div>
+
+            <div class="navigation">
+
+                <button disabled>
+                    ← Previous
+                </button>
+
+                <span class="page-number">
+                    1 / 3
+                </span>
+
+                <button onclick="nextPage()">
+                    Next →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- PAGE 2 - HER PHOTO -->
+        <!-- ========================= -->
+
+        <section class="page" id="page2">
+
+            <div>
+
+                <div style="font-size:35px;">
+                    💗 📸 💗
+                </div>
+
+                <h2>
+                    Look at You! 🌷
+                </h2>
+
+                <div class="photo-frame">
+
+                    <!-- CHANGE THIS IMAGE -->
+                    <img src="her-picture.jpg" alt="Her beautiful picture">
+
+                </div>
+
+                <div class="photo-caption">
+                    ✨ You're absolutely beautiful! ✨
+                </div>
+
+                <p style="margin-top:10px;">
+                    Keep smiling and keep being the amazing person you are. 💕
+                </p>
+
+            </div>
+
+            <div class="navigation">
+
+                <button onclick="previousPage()">
+                    ← Previous
+                </button>
+
+                <span class="page-number">
+                    2 / 3
+                </span>
+
+                <button onclick="nextPage()">
+                    Next →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- PAGE 3 - LETTER -->
+        <!-- ========================= -->
+
+        <section class="page" id="page3">
+
+            <div>
+
+                <div style="font-size:35px;">
+                    💌 🌸 💕 🌸 💌
+                </div>
+
+                <h2>
+                    A Little Letter For You 💗
+                </h2>
+
+                <div class="letter">
+
+                    <p>
+                        Dear <b>Birthday Girl</b> 💕,
+                    </p>
+
+                    <p>
+                        Happy Birthday! 🎂
+                    </p>
+
+                    <p>
+                        I hope you know how special you are.
+                        You bring happiness, laughter, and
+                        beautiful memories to the people around you.
+                    </p>
+
+                    <p>
+                        On your special day, I wish you endless
+                        happiness, good health, success, and
+                        all the beautiful things your heart wishes for.
+                    </p>
+
+                    <p>
+                        Never forget how amazing you are.
+                        Keep smiling, keep dreaming, and always
+                        be the wonderful person that you are. 🌷
+                    </p>
+
+                    <p>
+                        May this new chapter of your life be
+                        filled with beautiful moments,
+                        unforgettable adventures, and lots and
+                        lots of happiness! 💕
+                    </p>
+
+                    <p>
+                        Enjoy your day! Eat lots of cake! 🎂
+                        And don't forget to smile. hehe 😆💗
+                    </p>
+
+                    <p class="signature">
+                        With lots of love,<br>
+                        💗 Someone who cares about you 💗
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="navigation">
+
+                <button onclick="previousPage()">
+                    ← Previous
+                </button>
+
+                <span class="page-number">
+                    3 / 3
+                </span>
+
+                <button onclick="celebrate()">
+                    🎉 Celebrate!
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script>
+
+        let currentPage = 1;
+
+        const music = document.getElementById("birthdayMusic");
+        const musicButton = document.getElementById("musicButton");
+
+
+        // =========================
+        // PAGE NAVIGATION
+        // =========================
+
+        function showPage(pageNumber) {
+
+            document.querySelectorAll(".page").forEach(page => {
+                page.classList.remove("active");
+            });
+
+            document.getElementById("page" + pageNumber)
+                .classList.add("active");
+
+            currentPage = pageNumber;
+        }
+
+
+        function nextPage() {
+
+            if (currentPage < 3) {
+
+                currentPage++;
+
+                showPage(currentPage);
+
+                // Start music when user interacts
+                music.play().catch(() => {});
+            }
+        }
+
+
+        function previousPage() {
+
+            if (currentPage > 1) {
+
+                currentPage--;
+
+                showPage(currentPage);
+            }
+        }
+
+
+        // =========================
+        // MUSIC
+        // =========================
+
+        function toggleMusic() {
+
+            if (music.paused) {
+
+                music.play();
+
+                musicButton.innerHTML = "🔊";
+
+            } else {
+
+                music.pause();
+
+                musicButton.innerHTML = "🎵";
+            }
+        }
+
+
+        // =========================
+        // CELEBRATION
+        // =========================
+
+        function celebrate() {
+
+            // Play music
+            music.play().catch(() => {});
+
+            musicButton.innerHTML = "🔊";
+
+            // Create confetti
+            for (let i = 0; i < 80; i++) {
+
+                const confetti = document.createElement("div");
+
+                confetti.classList.add("confetti");
+
+                confetti.innerHTML =
+                    ["💗", "💕", "✨", "🌸", "🎀", "💖"][
+                        Math.floor(Math.random() * 6)
+                    ];
+
+                confetti.style.left =
+                    Math.random() * 100 + "vw";
+
+                confetti.style.animationDuration =
+                    (Math.random() * 2 + 3) + "s";
+
+                confetti.style.fontSize =
+                    (Math.random() * 15 + 10) + "px";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+
+            alert("🎉 HAPPY BIRTHDAY!!! 🎂💗✨");
+        }
+
+
+        // =========================
+        // CLICK ANYWHERE TO START MUSIC
+        // =========================
+
+        document.addEventListener("click", function () {
+
+            music.play().catch(() => {});
+
+        }, { once: true });
+
+    </script>
+
+</body>
+</html>
+
